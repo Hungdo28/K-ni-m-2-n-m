@@ -478,12 +478,13 @@ body {
 .polaroid-card {
   position: relative;
   z-index: 2;
-  width: min(760px, 100%);
+  width: min(780px, 100%);
   max-height: 90dvh;
   overflow-y: auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 22px;
+  align-items: center;
+  gap: 24px;
   padding: 24px;
   border-radius: 28px;
   background: var(--cream);
@@ -499,16 +500,27 @@ body {
   transform: rotate(-1.6deg);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
+  align-self: center;
 }
 
-.memory-photo,
+.memory-photo {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 58dvh;
+  margin: 0 auto;
+  display: block;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #ffeef3;
+}
+
 .memory-art {
   width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: 10px;
   overflow: hidden;
-  object-fit: cover;
   background: #ffeef3;
 }
 
