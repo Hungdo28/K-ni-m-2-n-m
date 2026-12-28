@@ -1,7 +1,7 @@
 /**
  * ============================================================
  *  CẤU HÌNH TRÒ CHƠI HÀNH TRÌNH YÊU (CONFIG.JS)
- *  Bạn chỉ cần sửa nội dung trong file này là game tự cập nhật!
+ *  Chỉnh nội dung, ngày tháng, ảnh kỷ niệm ở file này!
  * ============================================================
  */
 
@@ -9,111 +9,212 @@ window.GAME_CONFIG = {
   // 1. Thông tin cặp đôi & tiêu đề game
   couple: {
     gameTitle: "Hành Trình Yêu Của Tụi Mình",
-    subtitle: "Đi dọc con đường kỷ niệm và mở từng hộp quà nhỏ anh dành cho em nhé",
-    yourName: "Anh",           // Tên của bạn (hiển thị ở nhân vật chờ cuối đường & chữ ký)
-    partnerName: "Em",         // Tên người yêu của bạn (hiển thị ở lời chào)
-    startDate: "2024-02-14",   // Ngày bắt đầu yêu (định dạng YYYY-MM-DD) để tự đếm số ngày bên nhau
+    subtitle: "Từ ngày hai đứa sinh ra, gặp nhau ở công ty, cùng dạo phố Hà Nội đến đêm pháo hoa bên nhau",
+    yourName: "Anh",
+    partnerName: "Em",
+    hisBirthday: "02/08/2003",
+    herBirthday: "12/11/2003",
+    startDate: "2024-02-14", // Ngày bắt đầu yêu (YYYY-MM-DD) để tự đếm số ngày bên nhau
     startButtonText: "Bắt đầu hành trình",
     characterSkin: "#ffe0cc",
-    partnerHair: "#5c3d2e",    // Màu tóc nhân vật người chơi (em)
-    partnerOutfit: "#ff7fa5",  // Màu áo nhân vật người chơi (em)
-    yourHair: "#3b2f2f",       // Màu tóc nhân vật đứng chờ (anh)
-    yourOutfit: "#6fa8dc"      // Màu áo nhân vật đứng chờ (anh)
+    partnerHair: "#5c3d2e",
+    partnerOutfit: "#ff7fa5",
+    yourHair: "#3b2f2f",
+    yourOutfit: "#6fa8dc",
+    bikeColor: "#ff7aa8" // Màu xe máy ở Ải 2
   },
 
-  // 2. Âm thanh (tùy chọn)
+  // 2. Intro — Ngày hai đứa sinh ra
+  intro: {
+    badge: "Mở đầu • Hai đường thẳng song song",
+    title: "Hai ngày sinh, một định mệnh",
+    hisLabel: "Chàng trai",
+    herLabel: "Cô gái",
+    note: "Ở hai thời điểm khác nhau của năm 2003, tụi mình chào đời — chưa hề biết rằng sau này sẽ gặp nhau và cùng đi một quãng đường thật dài.",
+    buttonText: "Vào Ải 1: Lần đầu gặp nhau"
+  },
+
+  // 3. Âm thanh (tùy chọn)
   audio: {
     enabledByDefault: true,
-    // Nếu bạn có file nhạc nền riêng, hãy bỏ vào thư mục cùng cấp rồi điền tên file, ví dụ: "music.mp3"
-    // Để trống "" thì game vẫn có tiếng chuông hộp nhạc dễ thương tự tạo khi mở quà / nhặt tim!
-    backgroundMusic: ""
+    backgroundMusic: "" // Có thể điền "music.mp3" nếu bỏ file nhạc cùng thư mục
   },
 
-  // 3. Các chặng kỷ niệm (mỗi mục là 1 hộp quà trên con đường)
-  // - Bạn có thể thêm hoặc bớt số lượng tùy thích.
-  // - photo: đường dẫn ảnh, ví dụ "photos/ky-niem-1.jpg". Để "" nếu chưa thêm ảnh (game sẽ tự vẽ thiệp minh họa xinh xắn!).
-  // - theme: "meet" | "date" | "trip" | "rain" | "home" | "star" (kiểu tranh minh họa khi chưa có ảnh)
-  milestones: [
-    {
-      date: "14/02/2024",
-      title: "Lần đầu tụi mình gặp nhau",
-      location: "Quán cà phê góc phố",
-      tag: "Chặng 1 • Bắt đầu",
-      color: "#ff8fab",
-      icon: "☕",
-      theme: "meet",
-      photo: "",
-      message: "Hôm đó trời hơi se lạnh, em bước vào quán với nụ cười làm anh quên mất mình định gọi món gì. Không ngờ một buổi chiều bình thường lại mở ra cả một hành trình thật đẹp."
+  // 4. Các ải chơi (Đi ải lần lượt)
+  stages: {
+    office: {
+      id: "office",
+      shortTitle: "Ải 1 • Công ty",
+      title: "Ải 1: Lần đầu gặp nhau ở công ty",
+      subtitle: "Đi bộ qua từng mốc kỷ niệm từ lúc chạm mặt, làm quen cho tới khi chính thức yêu nhau",
+      gateLabel: "Lên xe • Qua Ải 2 →",
+      milestones: [
+        {
+          date: "Ngày đầu tiên",
+          title: "Lần đầu gặp nhau ở công ty",
+          location: "Văn phòng công ty",
+          tag: "Ải 1 • Mốc 1",
+          color: "#ff8fab",
+          icon: "🏢",
+          theme: "office",
+          photo: "",
+          message: "Giữa bao nhiêu đồng nghiệp ở công ty, lần đầu nhìn thấy em khiến một ngày đi làm bình thường bỗng trở nên đặc biệt hẳn. Không ngờ cuộc gặp gỡ nơi văn phòng lại mở ra câu chuyện của tụi mình."
+        },
+        {
+          date: "Những ngày sau đó",
+          title: "Làm quen & trò chuyện mỗi ngày",
+          location: "Góc cà phê văn phòng",
+          tag: "Ải 1 • Mốc 2",
+          color: "#ffb347",
+          icon: "☕",
+          theme: "meet",
+          photo: "",
+          message: "Từ những câu hỏi công việc nhỏ xíu, những ly cà phê/trà sữa giờ nghỉ trưa, hai đứa nói chuyện hợp nhau đến lạ. Mỗi ngày đến công ty đều có thêm một lý do để mỉm cười."
+        },
+        {
+          date: "Ngày đặc biệt",
+          title: "Chính thức yêu nhau lần đầu tiên",
+          location: "Khoảnh khắc tỏ tình",
+          tag: "Ải 1 • Mốc 3",
+          color: "#f472b6",
+          icon: "💘",
+          theme: "love",
+          photo: "",
+          message: "Lần đầu tim đập nhanh đến thế khi hỏi em câu ấy, và cũng là lần đầu cảm thấy hạnh phúc giản dị mà trọn vẹn đến vậy. Từ đây, tụi mình chính thức đồng hành cùng nhau!"
+        }
+      ]
     },
-    {
-      date: "20/03/2024",
-      title: "Buổi hẹn hò đầu tiên",
-      location: "Rạp chiếu phim & dạo công viên",
-      tag: "Chặng 2 • Rung động",
-      color: "#ffb347",
-      icon: "🎬",
-      theme: "date",
-      photo: "",
-      message: "Anh chẳng nhớ nội dung bộ phim hôm ấy lắm đâu, vì suốt cả buổi anh chỉ mải nghĩ xem có nên nắm tay em không. Cảm ơn em vì đã gật đầu nhẹ nhàng như thế."
-    },
-    {
-      date: "30/04/2024",
-      title: "Chuyến đi xa đầu tiên",
-      location: "Biển xanh & nắng vàng",
-      tag: "Chặng 3 • Khám phá",
-      color: "#6ec6ff",
-      icon: "🌊",
-      theme: "trip",
-      photo: "",
-      message: "Hai đứa cùng nhau ngắm bình minh, ăn đồ nướng vỉa hè và chụp hàng trăm tấm ảnh rung nhòe. Mệt một chút, cháy nắng một chút, nhưng đi đâu có em cũng thấy vui."
-    },
-    {
-      date: "15/08/2024",
-      title: "Chiều trú mưa cùng nhau",
-      location: "Mái hiên nhỏ ven đường",
-      tag: "Chặng 4 • Bình yên",
-      color: "#a78bfa",
-      icon: "🌧️",
-      theme: "rain",
-      photo: "",
-      message: "Cơn mưa bất chợt làm cả hai ướt sũng đôi vai. Tụi mình đứng dưới mái hiên cười ngặt nghẽo, chia nhau ly trà nóng. Lúc ấy anh nhận ra: bình yên đơn giản chỉ là được ở cạnh em."
-    },
-    {
-      date: "24/12/2024",
-      title: "Mùa đông ấm áp",
-      location: "Con phố đầy đèn lấp lánh",
-      tag: "Chặng 5 • Ấm áp",
-      color: "#ff6b6b",
-      icon: "🎄",
-      theme: "home",
-      photo: "",
-      message: "Giữa dòng người đông đúc mùa lễ hội, bàn tay em ấm hơn bất kỳ chiếc khăn choàng nào. Anh thầm ước mùa đông năm nào cũng sẽ được đi bên em như thế."
-    },
-    {
-      date: "Hôm nay",
-      title: "Và tụi mình vẫn đang đi tiếp...",
-      location: "Ngay tại đây",
-      tag: "Chặng 6 • Hiện tại",
-      color: "#f472b6",
-      icon: "💖",
-      theme: "star",
-      photo: "",
-      message: "Cảm ơn em vì đã luôn kiên nhẫn, dịu dàng và cùng anh đi qua biết bao ngày nắng cũng như ngày mưa. Hãy bước thêm vài bước nữa đến cổng hoa phía trước nhé, anh có lời muốn gửi em!"
-    }
-  ],
 
-  // 4. Bức thư / lời chúc cuối con đường
+    hanoi: {
+      id: "hanoi",
+      shortTitle: "Ải 2 • Phố Hà Nội",
+      title: "Ải 2: Dạo phố Hà Nội bằng xe máy",
+      subtitle: "Hai đứa cùng lên xe máy chạy qua từng con phố quen thuộc, mỗi địa điểm là một kỷ niệm đẹp",
+      gateLabel: "Đến chặng cuối • Pháo hoa →",
+      milestones: [
+        {
+          date: "Chặng Hà Nội 1",
+          title: "Những vòng xe qua Cầu Giấy",
+          location: "Cầu Giấy, Hà Nội",
+          tag: "Ải 2 • Điểm dừng 1",
+          color: "#ff8fab",
+          icon: "🛵",
+          theme: "street",
+          landmark: "street",
+          photo: "",
+          message: "Những buổi tan làm hay cuối tuần, chỉ cần lên xe máy chạy dọc Cầu Giấy, gió thổi nhẹ và nghe em kể đủ chuyện trên đời là thấy bình yên lắm rồi."
+        },
+        {
+          date: "Chặng Hà Nội 2",
+          title: "Hàng cây quen đường Xuân Thủy",
+          location: "Xuân Thủy, Hà Nội",
+          tag: "Ải 2 • Điểm dừng 2",
+          color: "#fbbf24",
+          icon: "🌳",
+          theme: "street",
+          landmark: "street",
+          photo: "",
+          message: "Con đường Xuân Thủy đông đúc giờ tan tầm, nhưng có em ngồi sau nói chuyện ríu rít thì kẹt xe một chút cũng hóa thành thời gian ở cạnh nhau."
+        },
+        {
+          date: "Chặng Hà Nội 3",
+          title: "Hẹn hò ở Aeon Xuân Thủy",
+          location: "Aeon Mall Xuân Thủy",
+          tag: "Ải 2 • Điểm dừng 3",
+          color: "#e879f9",
+          icon: "🛍️",
+          theme: "mall",
+          landmark: "aeon",
+          photo: "",
+          message: "Đi dạo, ăn uống, chọn đồ linh tinh và cười suốt buổi. Những buổi đi trung tâm thương mại đơn giản vậy thôi mà luôn để lại thật nhiều ảnh và tiếng cười."
+        },
+        {
+          date: "Chặng Hà Nội 4",
+          title: "Một chiều vi vu Aeon Hà Đông",
+          location: "Aeon Mall Hà Đông",
+          tag: "Ải 2 • Điểm dừng 4",
+          color: "#ec4899",
+          icon: "🎡",
+          theme: "mall",
+          landmark: "aeon",
+          photo: "",
+          message: "Chạy xe xa hơn một chút xuống Hà Đông, cùng nhau ăn món ngon, lượn khắp các tầng rồi chụp lại những tấm hình kỷ niệm của hai đứa."
+        },
+        {
+          date: "Suất chiếu đặc biệt",
+          title: "Beta Cinemas của tụi mình",
+          location: "Beta Cinemas",
+          tag: "Ải 2 • Rạp Beta",
+          type: "cinema",
+          color: "#0284c7",
+          icon: "🎬",
+          theme: "cinema",
+          landmark: "cinema",
+          // Bỏ file video vào thư mục photos/ rồi điền tên file, ví dụ: "photos/ky-niem.mp4"
+          // Hoặc dán link YouTube cũng được!
+          video: "",
+          photo: "",
+          message: "Dừng xe ghé Beta Cinemas một chút nhé — suất chiếu này chỉ có hai đứa mình và thước phim kỷ niệm đẹp nhất thôi."
+        },
+        {
+          date: "Chặng Hà Nội 5",
+          title: "Rực rỡ đèn ở Lotte Hồ Tây",
+          location: "Lotte Mall West Lake",
+          tag: "Ải 2 • Điểm dừng 5",
+          color: "#60a5fa",
+          icon: "✨",
+          theme: "lotte",
+          landmark: "lotte",
+          photo: "",
+          message: "Ánh đèn lấp lánh, không gian rộng lớn, đi bên em nắm tay nhau qua từng góc nhỏ. Dù đi đâu chỉ cần có người thương bên cạnh là nơi nào cũng đẹp."
+        },
+        {
+          date: "Chặng Hà Nội 6",
+          title: "Hoàng hôn lộng gió Hồ Tây",
+          location: "Hồ Tây, Hà Nội",
+          tag: "Ải 2 • Điểm dừng 6",
+          color: "#fb923c",
+          icon: "🌅",
+          theme: "sunset",
+          landmark: "westlake",
+          photo: "",
+          message: "Một trong những cảm giác tuyệt nhất ở Hà Nội là chạy xe vòng quanh Hồ Tây lúc chiều tà, nhìn mặt nước ánh cam và gió mát rượi qua vai."
+        },
+        {
+          date: "Chặng Hà Nội 7",
+          title: "Đêm lung linh bên Hồ Hoàn Kiếm",
+          location: "Hoàn Kiếm, Hà Nội",
+          tag: "Ải 2 • Điểm dừng 7",
+          color: "#a78bfa",
+          icon: "🏮",
+          theme: "lake",
+          landmark: "hoankiem",
+          photo: "",
+          message: "Dừng xe bên Hồ Hoàn Kiếm lung linh ánh đèn, nhìn mặt nước phản chiếu Tháp Rùa. Phía trước là chặng cuối cùng — tụi mình cùng đọc thư và ngắm pháo hoa nhé!"
+        }
+      ]
+    },
+
+    finale: {
+      id: "finale",
+      shortTitle: "Cuối • Pháo hoa",
+      title: "Chặng cuối: Thư cảm ơn & Pháo hoa",
+      subtitle: "Chạm vào phong bì để đọc thư, hoặc chạm bất cứ đâu trên bầu trời để bắn thêm pháo hoa"
+    }
+  },
+
+  // 5. Bức thư cảm ơn cuối hành trình
   finalLetter: {
-    badge: "Thư gửi người thương",
-    title: "Cảm ơn em vì đã đến bên anh",
+    badge: "Thư cảm ơn gửi em",
+    title: "Cảm ơn em vì đã đi cùng anh",
     greeting: "Gửi em yêu của anh,",
     paragraphs: [
-      "Nếu phải chọn lại một nghìn lần, anh vẫn sẽ chọn bước vào quán cà phê ngày hôm đó, vẫn chọn ngồi xuống cạnh em và lắng nghe em kể những câu chuyện nhỏ xíu mỗi ngày.",
-      "Chúc em luôn mạnh khỏe, rạng rỡ, ngủ ngon mỗi tối và luôn giữ được nụ cười khiến cả thế giới của anh dịu lại. Dù sau này cuộc sống có bận rộn thế nào, mong tụi mình vẫn luôn nắm tay nhau thật chặt.",
-      "Anh mong con đường phía trước sẽ còn thật nhiều hộp quà, nhiều chuyến đi, nhiều bữa cơm ngon và thật nhiều mùa kỷ niệm nữa của riêng hai đứa mình."
+      "Từ hai ngày sinh khác nhau của năm 2003 — 02/08 và 12/11 — chẳng ngờ duyên phận lại cho tụi mình gặp nhau ngay tại công ty, rồi từ những câu chuyện làm quen nhỏ bé mà yêu nhau lúc nào không hay.",
+      "Cảm ơn em đã cùng anh đi qua biết bao con phố ở Hà Nội: từ Cầu Giấy, Xuân Thủy, những buổi hẹn ở Aeon Xuân Thủy, Aeon Hà Đông, Lotte Hồ Tây, đến những chiều lộng gió Hồ Tây và đêm lung linh bên Hồ Hoàn Kiếm.",
+      "Cảm ơn em vì đã luôn kiên nhẫn, dịu dàng và mang lại cho anh thật nhiều niềm vui. Chúc em luôn mạnh khỏe, xinh đẹp, bình an và mong rằng trên chiếc xe máy nhỏ của tụi mình sẽ còn đi thêm thật nhiều cung đường hạnh phúc nữa."
     ],
-    closing: "Yêu em thật nhiều,",
-    signature: "Người luôn chờ em ở cuối con đường ❤️",
-    replayText: "Đi lại hành trình"
+    closing: "Thương và yêu em thật nhiều,",
+    signature: "Cảm ơn em đã đến bên anh ❤️",
+    replayText: "Chơi lại từ đầu"
   }
 };

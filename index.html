@@ -17,13 +17,17 @@
     <!-- HUD phía trên khi đang chơi -->
     <header id="hud" class="hud hidden" aria-live="polite">
       <div class="hud-left">
+        <div class="hud-pill stage-pill" id="hudStage" title="Ải hiện tại">
+          <span id="stageIcon">🏢</span>
+          <span id="stageTitleText">Ải 1 • Công ty</span>
+        </div>
         <div class="hud-pill days-pill" id="hudDays">
           <span class="pill-heart">♥</span>
           <span id="daysCountText">0 ngày</span>
         </div>
-        <div class="hud-pill progress-pill">
+        <div class="hud-pill progress-pill" id="hudProgress">
           <span class="gift-mini">🎁</span>
-          <span id="giftProgressText">0/6</span>
+          <span id="giftProgressText">0/3</span>
           <div class="progress-dots" id="progressDots"></div>
         </div>
       </div>
@@ -45,23 +49,70 @@
     <!-- Thanh gợi ý nhỏ dưới HUD -->
     <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+    <!-- Banner chuyển ải -->
+    <div id="stageBanner" class="stage-banner hidden" aria-live="polite">
+      <div id="stageBannerTitle" class="stage-banner-title"></div>
+      <div id="stageBannerSub" class="stage-banner-sub"></div>
+    </div>
+
+    <!-- Nút mở thư nổi khi đang ở màn cuối ngắm pháo hoa -->
+    <button id="finaleLetterFab" class="finale-fab hidden" type="button">
+      💌 Đọc thư cảm ơn
+    </button>
+
     <!-- Màn hình bắt đầu -->
     <section id="titleScreen" class="overlay-screen">
       <div class="title-card">
         <div class="floating-badge" id="titleDaysBadge">♥ Hành trình của tụi mình</div>
         <h1 class="game-title" id="gameTitleText">Hành Trình Yêu Của Tụi Mình</h1>
         <p class="game-subtitle" id="gameSubtitleText">
-          Đi dọc con đường kỷ niệm và mở từng hộp quà nhỏ anh dành cho em nhé
+          Từ ngày hai đứa sinh ra, gặp nhau ở công ty, cùng dạo phố Hà Nội đến đêm pháo hoa bên nhau
         </p>
 
         <div class="controls-hint">
-          <span><strong>Máy tính:</strong> Phím ← → / A D hoặc bấm lên đường • <strong>E / Space</strong> mở quà</span>
-          <span><strong>Điện thoại:</strong> Chạm nút bên dưới hoặc chạm thẳng vào đường để đi</span>
+          <span><strong>Máy tính:</strong> Phím ← → / A D hoặc bấm lên đường • <strong>E / Space</strong> mở kỷ niệm</span>
+          <span><strong>Điện thoại:</strong> Chạm nút bên dưới hoặc chạm thẳng vào đường để đi / lái xe</span>
         </div>
 
         <button id="startBtn" class="primary-btn" type="button">
           <span id="startBtnText">Bắt đầu hành trình</span>
           <span class="btn-heart">♥</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Màn Intro: Ngày hai đứa sinh ra -->
+    <section id="introScreen" class="overlay-screen intro-screen hidden" aria-live="polite">
+      <div class="intro-card">
+        <div class="floating-badge dark-badge" id="introBadge">Mở đầu • Hai đường thẳng song song</div>
+        <h2 class="intro-title" id="introTitle">Hai ngày sinh, một định mệnh</h2>
+
+        <div class="birth-timeline">
+          <div class="birth-node left-node">
+            <div class="birth-dot his-dot">♂</div>
+            <div class="birth-date" id="hisBirthDate">02/08/2003</div>
+            <div class="birth-label" id="hisBirthLabel">Chàng trai</div>
+          </div>
+
+          <div class="timeline-track">
+            <div class="timeline-line"></div>
+            <div class="timeline-spark his-spark"></div>
+            <div class="timeline-spark her-spark"></div>
+            <div class="timeline-heart">♥</div>
+          </div>
+
+          <div class="birth-node right-node">
+            <div class="birth-dot her-dot">♀</div>
+            <div class="birth-date" id="herBirthDate">12/11/2003</div>
+            <div class="birth-label" id="herBirthLabel">Cô gái</div>
+          </div>
+        </div>
+
+        <p class="intro-note" id="introNote"></p>
+
+        <button id="introNextBtn" class="primary-btn" type="button">
+          <span id="introNextBtnText">Vào Ải 1: Lần đầu gặp nhau</span>
+          <span>→</span>
         </button>
       </div>
     </section>
@@ -88,8 +139,9 @@
       <div class="modal-backdrop" data-close="mapModal"></div>
       <div class="map-card">
         <button class="close-btn" type="button" data-close="mapModal" aria-label="Đóng">✕</button>
-        <h2 id="mapModalTitle" class="modal-heading">Bản đồ kỷ niệm</h2>
-        <p class="map-sub">Chạm vào một chặng để nhân vật chạy tới đó nhé</p>
+        <h2 id="mapModalTitle" class="modal-heading">Bản đồ các ải</h2>
+        <div class="stage-switcher" id="stageSwitcher"></div>
+        <p class="map-sub">Chạm vào một điểm kỷ niệm để đi tới đó ngay</p>
         <div id="mapList" class="map-list"></div>
       </div>
     </div>
@@ -118,6 +170,36 @@
             <button id="prevMemoryBtn" class="ghost-btn" type="button">← Chặng trước</button>
             <button id="closeMemoryBtn" class="primary-btn small-btn" type="button">Đi tiếp thôi ♥</button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Rạp chiếu phim (xem video kỷ niệm) -->
+    <div id="cinemaModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cinemaTitle">
+      <div class="modal-backdrop" data-close="cinemaModal"></div>
+      <div class="cinema-card">
+        <button class="close-btn cinema-close" type="button" id="closeCinemaBtn" aria-label="Rời rạp">✕</button>
+        <div class="cinema-marquee">
+          <span>🍿</span>
+          <span id="cinemaTitle">Rạp chiếu phim của tụi mình</span>
+          <span>🎬</span>
+        </div>
+
+        <div class="cinema-screen">
+          <video id="cinemaVideo" class="cinema-video hidden" controls playsinline preload="metadata"></video>
+          <iframe id="cinemaIframe" class="cinema-iframe hidden" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video kỷ niệm"></iframe>
+          <div id="cinemaPlaceholder" class="cinema-placeholder">
+            <div class="cinema-ph-icon">🎞️</div>
+            <p class="cinema-ph-title">Chưa thêm video kỷ niệm</p>
+            <p class="cinema-ph-desc">
+              Bỏ file video vào thư mục <code>photos/</code> (ví dụ <code>photos/ky-niem.mp4</code>) hoặc dán link YouTube vào mục <code>video</code> của Rạp chiếu phim trong <code>config.js</code> nhé!
+            </p>
+          </div>
+        </div>
+
+        <p id="cinemaMessage" class="cinema-message"></p>
+        <div class="cinema-actions">
+          <button id="leaveCinemaBtn" class="primary-btn small-btn" type="button">Rời rạp • Đi tiếp →</button>
         </div>
       </div>
     </div>
