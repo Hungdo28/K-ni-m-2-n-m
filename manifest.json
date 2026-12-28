@@ -1,0 +1,25 @@
+{
+  "name": "Hành Trình Yêu Của Tụi Mình",
+  "short_name": "Hành Trình Yêu",
+  "description": "Game kỷ niệm hành trình yêu thương của tụi mình",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff1f5",
+  "theme_color": "#ff7fa5",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
