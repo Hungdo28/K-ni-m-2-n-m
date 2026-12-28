@@ -379,7 +379,7 @@
 
     <div class="tabs">
       <button id="tabLetter" class="tab-btn active" type="button">💌 Nội dung thư</button>
-      <button id="tabMedia" class="tab-btn" type="button">🖼️ Hình ảnh & Video</button>
+      <button id="tabMedia" class="tab-btn" type="button">🗺️ Nội dung, Ảnh & Video các ải</button>
     </div>
 
     <section id="panelLetter" class="letter-grid">
@@ -463,8 +463,9 @@
               const sList = saved.media[sId] || [];
               sList.forEach((entry, idx) => {
                 if (!list[idx] || !entry) return;
-                if (typeof entry.photo === "string") list[idx].photo = entry.photo;
-                if (typeof entry.video === "string") list[idx].video = entry.video;
+                ["date", "location", "title", "message", "photo", "video"].forEach((k) => {
+                  if (typeof entry[k] === "string") list[idx][k] = entry[k];
+                });
               });
             });
           }
@@ -579,8 +580,10 @@
               stageName: sId === "office" ? "Ải 1 • Công ty" : "Ải 2 • Phố Hà Nội",
               idx,
               icon: m.icon || "🎁",
+              date: m.date || "",
               location: m.location || "",
               title: m.title || "",
+              message: m.message || "",
               photo: m.photo || "",
               video: m.video || "",
               isCinema: m.type === "cinema"
@@ -620,10 +623,48 @@
             }
             const meta = document.createElement("div");
             meta.className = "media-meta";
-            meta.innerHTML = `<strong>${item.location || item.title}</strong><span>${item.title}</span>`;
+            const strongEl = document.createElement("strong");
+            strongEl.textContent = item.location || item.title;
+            const spanEl = document.createElement("span");
+            spanEl.textContent = item.title;
+            meta.appendChild(strongEl);
+            meta.appendChild(spanEl);
             top.appendChild(thumb);
             top.appendChild(meta);
             card.appendChild(top);
+
+            const makeInput = (labelTxt, val, placeholder, onChange, isArea = false) => {
+              const wrap = document.createElement("label");
+              wrap.className = "field";
+              wrap.style.marginBottom = "4px";
+              const sp = document.createElement("span");
+              sp.textContent = labelTxt;
+              sp.style.fontSize = "11.5px";
+              wrap.appendChild(sp);
+              const el = document.createElement(isArea ? "textarea" : "input");
+              if (!isArea) el.type = "text";
+              else el.rows = 3;
+              el.value = val;
+              el.placeholder = placeholder;
+              el.style.fontSize = "13px";
+              el.style.padding = "7px 10px";
+              el.addEventListener("input", () => onChange(el.value));
+              wrap.appendChild(el);
+              return wrap;
+            };
+
+            card.appendChild(makeInput("Thời gian / ngày", item.date, "Ví dụ: 14/02/2024", (v) => { item.date = v; }));
+            card.appendChild(makeInput("Địa điểm", item.location, "Ví dụ: Hồ Tây, Hà Nội", (v) => {
+              item.location = v;
+              strongEl.textContent = v || item.title;
+            }));
+            card.appendChild(makeInput("Tiêu đề kỷ niệm", item.title, "Ví dụ: Hoàng hôn Hồ Tây", (v) => {
+              item.title = v;
+              spanEl.textContent = v;
+            }));
+            card.appendChild(makeInput("Nội dung / lời nhắn", item.message, "Viết kỷ niệm của hai đứa tại đây...", (v) => {
+              item.message = v;
+            }, true));
 
             const photoIn = document.createElement("input");
             photoIn.type = "text";
@@ -701,6 +742,10 @@
         mediaDraft.forEach((item) => {
           const m = targetCfg.stages?.[item.stageId]?.milestones?.[item.idx];
           if (!m) return;
+          m.date = item.date;
+          m.location = item.location;
+          m.title = item.title;
+          m.message = item.message;
           m.photo = item.photo || "";
           if (item.isCinema) m.video = item.video || "";
         });
@@ -711,7 +756,14 @@
         const media = {};
         ["office", "hanoi"].forEach((sId) => {
           const list = CFG.stages?.[sId]?.milestones || [];
-          media[sId] = list.map((m) => ({ photo: m.photo || "", video: m.video || "" }));
+          media[sId] = list.map((m) => ({
+            date: m.date || "",
+            location: m.location || "",
+            title: m.title || "",
+            message: m.message || "",
+            photo: m.photo || "",
+            video: m.video || ""
+          }));
         });
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({ finalLetter: CFG.finalLetter, media }));
@@ -745,8 +797,9 @@
           const cur = CFG.stages?.[sId]?.milestones || [];
           orig.forEach((o, i) => {
             if (!cur[i]) return;
-            cur[i].photo = o.photo || "";
-            if (typeof o.video === "string") cur[i].video = o.video;
+            ["date", "location", "title", "message", "photo", "video"].forEach((k) => {
+              if (typeof o[k] === "string") cur[i][k] = o[k];
+            });
           });
         });
         loadLetterInputs();

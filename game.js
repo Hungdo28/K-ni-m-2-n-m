@@ -29,8 +29,6 @@
   const progressDots = document.getElementById("progressDots");
   const heartCountText = document.getElementById("heartCountText");
   const soundToggleBtn = document.getElementById("soundToggleBtn");
-  const editorToggleBtn = document.getElementById("editorToggleBtn");
-  const titleEditBtn = document.getElementById("titleEditBtn");
   const mapToggleBtn = document.getElementById("mapToggleBtn");
 
   const toastEl = document.getElementById("toast");
@@ -48,22 +46,6 @@
   const mapModal = document.getElementById("mapModal");
   const stageSwitcher = document.getElementById("stageSwitcher");
   const mapList = document.getElementById("mapList");
-
-  const editorModal = document.getElementById("editorModal");
-  const tabLetterBtn = document.getElementById("tabLetterBtn");
-  const tabMediaBtn = document.getElementById("tabMediaBtn");
-  const editorTabLetter = document.getElementById("editorTabLetter");
-  const editorTabMedia = document.getElementById("editorTabMedia");
-  const edLetterBadge = document.getElementById("edLetterBadge");
-  const edLetterTitle = document.getElementById("edLetterTitle");
-  const edLetterGreeting = document.getElementById("edLetterGreeting");
-  const edLetterParagraphs = document.getElementById("edLetterParagraphs");
-  const edLetterClosing = document.getElementById("edLetterClosing");
-  const edLetterSignature = document.getElementById("edLetterSignature");
-  const editorMediaList = document.getElementById("editorMediaList");
-  const editorResetBtn = document.getElementById("editorResetBtn");
-  const editorExportBtn = document.getElementById("editorExportBtn");
-  const editorSaveBtn = document.getElementById("editorSaveBtn");
 
   const memoryModal = document.getElementById("memoryModal");
   const memoryPhoto = document.getElementById("memoryPhoto");
@@ -528,8 +510,9 @@
           if (Array.isArray(list) && Array.isArray(savedList)) {
             savedList.forEach((entry, idx) => {
               if (!list[idx] || !entry) return;
-              if (typeof entry.photo === "string") list[idx].photo = entry.photo;
-              if (typeof entry.video === "string") list[idx].video = entry.video;
+              ["date", "location", "title", "message", "photo", "video"].forEach((k) => {
+                if (typeof entry[k] === "string") list[idx][k] = entry[k];
+              });
             });
           }
         });
@@ -544,6 +527,10 @@
     ["office", "hanoi"].forEach((sId) => {
       const list = STAGES_CFG[sId]?.milestones || [];
       media[sId] = list.map((m) => ({
+        date: m.date || "",
+        location: m.location || "",
+        title: m.title || "",
+        message: m.message || "",
         photo: m.photo || "",
         video: m.video || ""
       }));
@@ -624,6 +611,38 @@
 
       const inputs = document.createElement("div");
       inputs.className = "media-item-inputs";
+
+      const makeField = (val, placeholder, onChange, isArea = false) => {
+        const el = document.createElement(isArea ? "textarea" : "input");
+        if (!isArea) el.type = "text";
+        else el.rows = 3;
+        el.value = val || "";
+        el.placeholder = placeholder;
+        el.style.width = "100%";
+        el.style.padding = "8px 10px";
+        el.style.borderRadius = "10px";
+        el.style.border = "1.5px solid rgba(123, 88, 101, 0.22)";
+        el.style.fontFamily = "inherit";
+        el.style.fontSize = "12.5px";
+        el.style.userSelect = "text";
+        el.addEventListener("input", () => onChange(el.value));
+        return el;
+      };
+
+      inputs.appendChild(makeField(item.date, "Thời gian / ngày (vd: 14/02/2024)", (v) => {
+        editorDraftMedia[idx].date = v;
+      }));
+      inputs.appendChild(makeField(item.location, "Địa điểm (vd: Hồ Tây, Hà Nội)", (v) => {
+        editorDraftMedia[idx].location = v;
+        title.textContent = `${item.stageLabel} • ${v || editorDraftMedia[idx].title}`;
+      }));
+      inputs.appendChild(makeField(item.title, "Tiêu đề kỷ niệm", (v) => {
+        editorDraftMedia[idx].title = v;
+        sub.textContent = v;
+      }));
+      inputs.appendChild(makeField(item.message, "Kể câu chuyện / lời nhắn của hai đứa tại đây...", (v) => {
+        editorDraftMedia[idx].message = v;
+      }, true));
 
       const photoInput = document.createElement("input");
       photoInput.type = "text";
@@ -721,8 +740,10 @@
           stageLabel,
           milestoneIndex: mIdx,
           icon: m.icon || "🎁",
+          date: m.date || "",
           location: m.location || "",
           title: m.title || "",
+          message: m.message || "",
           photo: m.photo || "",
           video: m.video || "",
           isCinema: m.type === "cinema"
@@ -750,6 +771,10 @@
     editorDraftMedia.forEach((item) => {
       const target = STAGES_CFG[item.stageId]?.milestones?.[item.milestoneIndex];
       if (!target) return;
+      target.date = item.date;
+      target.location = item.location;
+      target.title = item.title;
+      target.message = item.message;
       target.photo = item.photo || "";
       if (item.isCinema) target.video = item.video || "";
     });
@@ -784,6 +809,10 @@
     editorDraftMedia.forEach((item) => {
       const target = exportCfg.stages?.[item.stageId]?.milestones?.[item.milestoneIndex];
       if (!target) return;
+      target.date = item.date;
+      target.location = item.location;
+      target.title = item.title;
+      target.message = item.message;
       target.photo = item.photo || "";
       if (item.isCinema) target.video = item.video || "";
     });
@@ -809,8 +838,9 @@
       const curList = STAGES_CFG[sId]?.milestones || [];
       origList.forEach((orig, idx) => {
         if (!curList[idx]) return;
-        curList[idx].photo = orig.photo || "";
-        if (typeof orig.video === "string") curList[idx].video = orig.video;
+        ["date", "location", "title", "message", "photo", "video"].forEach((k) => {
+          if (typeof orig[k] === "string") curList[idx][k] = orig[k];
+        });
       });
     });
     stageGifts.forEach((g) => {
@@ -828,8 +858,7 @@
       !memoryModal.classList.contains("hidden") ||
       !cinemaModal.classList.contains("hidden") ||
       !letterModal.classList.contains("hidden") ||
-      !mapModal.classList.contains("hidden") ||
-      !editorModal.classList.contains("hidden")
+      !mapModal.classList.contains("hidden")
     );
   }
 
@@ -2340,14 +2369,6 @@
     if (soundEnabled) sfxHeart();
   });
 
-  editorToggleBtn.addEventListener("click", openEditorModal);
-  titleEditBtn.addEventListener("click", openEditorModal);
-  tabLetterBtn.addEventListener("click", () => switchEditorTab("letter"));
-  tabMediaBtn.addEventListener("click", () => switchEditorTab("media"));
-  editorSaveBtn.addEventListener("click", saveEditorChanges);
-  editorExportBtn.addEventListener("click", exportConfigFile);
-  editorResetBtn.addEventListener("click", resetEditorToDefault);
-
   mapToggleBtn.addEventListener("click", () => {
     renderMapModal();
     mapModal.classList.remove("hidden");
@@ -2403,10 +2424,7 @@
 
   window.addEventListener("keydown", (e) => {
     const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
-    if (tag === "input" || tag === "textarea") {
-      if (e.key === "Escape") editorModal.classList.add("hidden");
-      return;
-    }
+    if (tag === "input" || tag === "textarea") return;
     if (mode === "title" && (e.key === "Enter" || e.key === " ")) {
       if (!isAnyModalOpen()) startBtn.click();
       return;
@@ -2428,7 +2446,6 @@
       if (!memoryModal.classList.contains("hidden")) closeMemory();
       if (!cinemaModal.classList.contains("hidden")) closeCinema();
       mapModal.classList.add("hidden");
-      editorModal.classList.add("hidden");
     }
   });
 
