@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Hành Trình Yêu Của Tụi Mình</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Canvas thế giới 2D toàn màn hình -->
+    <canvas id="gameCanvas" aria-label="Trò chơi hành trình yêu"></canvas>
+
+    <!-- HUD phía trên khi đang chơi -->
+    <header id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-left">
+        <div class="hud-pill days-pill" id="hudDays">
+          <span class="pill-heart">♥</span>
+          <span id="daysCountText">0 ngày</span>
+        </div>
+        <div class="hud-pill progress-pill">
+          <span class="gift-mini">🎁</span>
+          <span id="giftProgressText">0/6</span>
+          <div class="progress-dots" id="progressDots"></div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-pill score-pill" title="Số trái tim đã nhặt">
+          <span>💖</span>
+          <span id="heartCountText">0</span>
+        </div>
+        <button id="soundToggleBtn" class="icon-btn" type="button" aria-label="Bật hoặc tắt âm thanh" title="Âm thanh">
+          🔊
+        </button>
+        <button id="mapToggleBtn" class="icon-btn" type="button" aria-label="Xem nhanh các chặng" title="Danh sách chặng">
+          🗺️
+        </button>
+      </div>
+    </header>
+
+    <!-- Thanh gợi ý nhỏ dưới HUD -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Màn hình bắt đầu -->
+    <section id="titleScreen" class="overlay-screen">
+      <div class="title-card">
+        <div class="floating-badge" id="titleDaysBadge">♥ Hành trình của tụi mình</div>
+        <h1 class="game-title" id="gameTitleText">Hành Trình Yêu Của Tụi Mình</h1>
+        <p class="game-subtitle" id="gameSubtitleText">
+          Đi dọc con đường kỷ niệm và mở từng hộp quà nhỏ anh dành cho em nhé
+        </p>
+
+        <div class="controls-hint">
+          <span><strong>Máy tính:</strong> Phím ← → / A D hoặc bấm lên đường • <strong>E / Space</strong> mở quà</span>
+          <span><strong>Điện thoại:</strong> Chạm nút bên dưới hoặc chạm thẳng vào đường để đi</span>
+        </div>
+
+        <button id="startBtn" class="primary-btn" type="button">
+          <span id="startBtnText">Bắt đầu hành trình</span>
+          <span class="btn-heart">♥</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Điều khiển cảm ứng & di chuyển nhanh (hoạt động mượt trên cả điện thoại & PC) -->
+    <div id="touchControls" class="touch-controls hidden">
+      <div class="dpad">
+        <button id="btnLeft" class="ctrl-btn" type="button" aria-label="Đi sang trái">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button id="btnRight" class="ctrl-btn" type="button" aria-label="Đi sang phải">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+
+      <button id="btnAction" class="action-btn hidden" type="button">
+        <span>🎁</span>
+        <span id="btnActionText">Mở quà</span>
+      </button>
+    </div>
+
+    <!-- Modal danh sách nhanh các chặng -->
+    <div id="mapModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
+      <div class="modal-backdrop" data-close="mapModal"></div>
+      <div class="map-card">
+        <button class="close-btn" type="button" data-close="mapModal" aria-label="Đóng">✕</button>
+        <h2 id="mapModalTitle" class="modal-heading">Bản đồ kỷ niệm</h2>
+        <p class="map-sub">Chạm vào một chặng để nhân vật chạy tới đó nhé</p>
+        <div id="mapList" class="map-list"></div>
+      </div>
+    </div>
+
+    <!-- Modal mở hộp quà kỷ niệm (Polaroid) -->
+    <div id="memoryModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="memoryTitle">
+      <div class="modal-backdrop" data-close="memoryModal"></div>
+      <div class="polaroid-card">
+        <button class="close-btn" type="button" data-close="memoryModal" aria-label="Đóng">✕</button>
+
+        <div class="polaroid-frame">
+          <img id="memoryPhoto" class="memory-photo hidden" alt="Ảnh kỷ niệm" />
+          <div id="memoryArt" class="memory-art"></div>
+          <div class="polaroid-caption">
+            <span id="memoryDate" class="memory-date"></span>
+            <span id="memoryLocation" class="memory-location"></span>
+          </div>
+        </div>
+
+        <div class="memory-content">
+          <div id="memoryTag" class="memory-tag"></div>
+          <h2 id="memoryTitle" class="memory-title"></h2>
+          <p id="memoryMessage" class="memory-message"></p>
+
+          <div class="memory-actions">
+            <button id="prevMemoryBtn" class="ghost-btn" type="button">← Chặng trước</button>
+            <button id="closeMemoryBtn" class="primary-btn small-btn" type="button">Đi tiếp thôi ♥</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal phong bì thư & lời chúc cuối con đường -->
+    <div id="letterModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+      <div class="modal-backdrop"></div>
+      <div class="letter-stage">
+        <!-- Bước 1: Phong bì niêm sáp -->
+        <div id="envelopeView" class="envelope-wrapper">
+          <div class="envelope-card" id="openEnvelopeBtn" role="button" tabindex="0" aria-label="Mở bức thư cuối cùng">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body">
+              <div class="wax-seal">♥</div>
+              <p class="envelope-label" id="envelopeLabel">Thư gửi người thương</p>
+              <p class="envelope-hint">Chạm vào phong bì để mở lời chúc</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bước 2: Nội dung bức thư -->
+        <article id="letterPaper" class="letter-paper hidden">
+          <button class="close-btn" type="button" id="closeLetterBtn" aria-label="Đóng thư để ngắm cảnh">✕</button>
+          <div class="letter-badge" id="letterBadge">Thư gửi người thương</div>
+          <h2 id="letterTitle" class="letter-title"></h2>
+          <p id="letterGreeting" class="letter-greeting"></p>
+          <div id="letterBody" class="letter-body"></div>
+          <div class="letter-sign">
+            <p id="letterClosing"></p>
+            <p id="letterSignature" class="signature-script"></p>
+          </div>
+          <div class="letter-footer">
+            <button id="admireBtn" class="ghost-btn" type="button">Ngắm pháo hoa</button>
+            <button id="replayBtn" class="primary-btn small-btn" type="button">Đi lại hành trình ♥</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nạp cấu hình trước, rồi tới logic game -->
+  <script src="config.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
