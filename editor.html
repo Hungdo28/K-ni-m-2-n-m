@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chỉnh sửa Thư & Hình Ảnh — Hành Trình Yêu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-body: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-script: "Dancing Script", "Segoe Script", Georgia, serif;
+      --pink: #ff6b9a;
+      --pink-deep: #e84b82;
+      --ink: #4a2e39;
+      --ink-soft: #7b5865;
+      --card: rgba(255, 251, 248, 0.94);
+      --shadow: 0 14px 36px rgba(120, 48, 76, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: linear-gradient(135deg, #ffe8e0, #ffd8e6 52%, #e8ddff);
+      padding: 20px 16px 48px;
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      font-family: var(--font-script);
+      font-size: clamp(28px, 4vw, 36px);
+      color: var(--pink-deep);
+      line-height: 1.1;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 3px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7aa8, #f04e85);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(240, 78, 133, 0.3);
+    }
+
+    .btn-ghost {
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid rgba(232, 75, 130, 0.28);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 250, 248, 0.78);
+      color: var(--ink-soft);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(120, 48, 76, 0.08);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ff7aa8, #f04e85);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .hidden { display: none !important; }
+
+    .letter-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+    }
+
+    .card h2 {
+      font-size: 17px;
+      color: var(--pink-deep);
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .field small { font-weight: 500; color: var(--ink-soft); }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(123, 88, 101, 0.22);
+      background: #fff;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.55;
+      outline: none;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(255, 107, 154, 0.16);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Live preview paper */
+    .preview-paper {
+      background: linear-gradient(180deg, #fffdf8, #fff5eb);
+      border: 1.5px solid #f5d8dc;
+      border-radius: 20px;
+      padding: 24px 22px;
+    }
+
+    .pv-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #ffe3ec;
+      color: var(--pink-deep);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .pv-title {
+      font-family: var(--font-script);
+      font-size: 30px;
+      color: var(--pink-deep);
+      margin-bottom: 12px;
+    }
+
+    .pv-greeting {
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+
+    .pv-body p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .pv-sign {
+      margin-top: 16px;
+      text-align: right;
+    }
+
+    .pv-sig-script {
+      font-family: var(--font-script);
+      font-size: 24px;
+      color: var(--pink-deep);
+      margin-top: 4px;
+    }
+
+    /* Media list */
+    .stage-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      margin: 10px 0 8px;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .media-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255, 240, 246, 0.72);
+      border: 1px solid rgba(232, 75, 130, 0.16);
+    }
+
+    .media-top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .thumb {
+      width: 82px;
+      height: 66px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: #ffe3ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 28px;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-meta strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .media-meta span {
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .media-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .file-label {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1.5px solid rgba(232, 75, 130, 0.3);
+      color: var(--pink-deep);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .file-label input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .clear-btn {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(123, 88, 101, 0.15);
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: rgba(74, 46, 57, 0.92);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+      z-index: 50;
+    }
+
+    .hint-box {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 820px) {
+      .letter-grid { grid-template-columns: 1fr; }
+      .row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <h1>✏️ Trang chỉnh sửa thư & hình ảnh</h1>
+        <p>Chỉnh xong bấm <strong>Lưu thay đổi</strong> (xem ngay trên máy này) hoặc <strong>Xuất config.js</strong> (để đẩy lên GitHub)</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost" href="index.html">🎮 Mở game</a>
+        <button id="resetBtn" class="btn btn-ghost" type="button">↺ Mặc định</button>
+        <button id="exportBtn" class="btn btn-ghost" type="button">📥 Xuất config.js</button>
+        <button id="saveBtn" class="btn btn-primary" type="button">💾 Lưu thay đổi</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button id="tabLetter" class="tab-btn active" type="button">💌 Nội dung thư</button>
+      <button id="tabMedia" class="tab-btn" type="button">🖼️ Hình ảnh & Video</button>
+    </div>
+
+    <section id="panelLetter" class="letter-grid">
+      <div class="card">
+        <h2>Soạn thư cảm ơn</h2>
+        <label class="field">
+          <span>Nhãn trên phong bì</span>
+          <input id="letterBadge" type="text" />
+        </label>
+        <label class="field">
+          <span>Tiêu đề bức thư</span>
+          <input id="letterTitle" type="text" />
+        </label>
+        <label class="field">
+          <span>Lời mở đầu</span>
+          <input id="letterGreeting" type="text" />
+        </label>
+        <label class="field">
+          <span>Nội dung thư <small>(cách 1 dòng trống để xuống đoạn mới)</small></span>
+          <textarea id="letterParagraphs" rows="9"></textarea>
+        </label>
+        <div class="row-2">
+          <label class="field">
+            <span>Lời kết</span>
+            <input id="letterClosing" type="text" />
+          </label>
+          <label class="field">
+            <span>Chữ ký</span>
+            <input id="letterSignature" type="text" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Xem trước trực tiếp</h2>
+        <article class="preview-paper">
+          <div id="pvBadge" class="pv-badge"></div>
+          <h3 id="pvTitle" class="pv-title"></h3>
+          <p id="pvGreeting" class="pv-greeting"></p>
+          <div id="pvBody" class="pv-body"></div>
+          <div class="pv-sign">
+            <p id="pvClosing"></p>
+            <p id="pvSignature" class="pv-sig-script"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="panelMedia" class="card hidden">
+      <h2>Hình ảnh từng điểm kỷ niệm & video Beta Cinemas</h2>
+      <div id="mediaContainer"></div>
+      <div class="hint-box">
+        <strong>Mẹo đẩy lên GitHub cho người yêu xem trên điện thoại:</strong>
+        Nếu dùng ảnh lưu trên máy tính, bạn có thể bỏ ảnh vào thư mục <code>photos/</code> rồi gõ tên file (vd <code>photos/ho-tay.jpg</code>), hoặc chọn ảnh trực tiếp ở đây rồi bấm <strong>Xuất config.js</strong> và chép đè file <code>config.js</code> trong thư mục <code>love-journey-game</code>.
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="config.js"></script>
+  <script>
+    (() => {
+      const STORAGE_KEY = "love_journey_custom_v1";
+      const CFG = window.GAME_CONFIG;
+      if (!CFG) {
+        alert("Không tìm thấy file config.js!");
+        return;
+      }
+      const DEFAULT_SNAPSHOT = JSON.parse(JSON.stringify(CFG));
+
+      // Apply saved localStorage overrides so this page matches index.html
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved.finalLetter) Object.assign(CFG.finalLetter, saved.finalLetter);
+          if (saved.media) {
+            ["office", "hanoi"].forEach((sId) => {
+              const list = CFG.stages?.[sId]?.milestones || [];
+              const sList = saved.media[sId] || [];
+              sList.forEach((entry, idx) => {
+                if (!list[idx] || !entry) return;
+                if (typeof entry.photo === "string") list[idx].photo = entry.photo;
+                if (typeof entry.video === "string") list[idx].video = entry.video;
+              });
+            });
+          }
+        }
+      } catch (e) {
+        console.warn(e);
+      }
+
+      const $ = (id) => document.getElementById(id);
+      const toastEl = $("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 3000);
+      }
+
+      // Tabs
+      function switchTab(name) {
+        const isLetter = name === "letter";
+        $("tabLetter").classList.toggle("active", isLetter);
+        $("tabMedia").classList.toggle("active", !isLetter);
+        $("panelLetter").classList.toggle("hidden", !isLetter);
+        $("panelMedia").classList.toggle("hidden", isLetter);
+      }
+      $("tabLetter").addEventListener("click", () => switchTab("letter"));
+      $("tabMedia").addEventListener("click", () => switchTab("media"));
+
+      // Letter fields & live preview
+      const fBadge = $("letterBadge");
+      const fTitle = $("letterTitle");
+      const fGreeting = $("letterGreeting");
+      const fParagraphs = $("letterParagraphs");
+      const fClosing = $("letterClosing");
+      const fSignature = $("letterSignature");
+
+      function loadLetterInputs() {
+        const l = CFG.finalLetter || {};
+        fBadge.value = l.badge || "";
+        fTitle.value = l.title || "";
+        fGreeting.value = l.greeting || "";
+        fParagraphs.value = (l.paragraphs || []).join("\n\n");
+        fClosing.value = l.closing || "";
+        fSignature.value = l.signature || "";
+        renderPreview();
+      }
+
+      function getLetterDraft() {
+        return {
+          badge: fBadge.value.trim(),
+          title: fTitle.value.trim(),
+          greeting: fGreeting.value.trim(),
+          paragraphs: fParagraphs.value.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean),
+          closing: fClosing.value.trim(),
+          signature: fSignature.value.trim()
+        };
+      }
+
+      function renderPreview() {
+        const d = getLetterDraft();
+        $("pvBadge").textContent = d.badge || "Thư cảm ơn";
+        $("pvTitle").textContent = d.title;
+        $("pvGreeting").textContent = d.greeting;
+        $("pvClosing").textContent = d.closing;
+        $("pvSignature").textContent = d.signature;
+        const body = $("pvBody");
+        body.innerHTML = "";
+        d.paragraphs.forEach((txt) => {
+          const p = document.createElement("p");
+          p.textContent = txt;
+          body.appendChild(p);
+        });
+      }
+
+      [fBadge, fTitle, fGreeting, fParagraphs, fClosing, fSignature].forEach((el) => {
+        el.addEventListener("input", renderPreview);
+      });
+
+      // Media resize helper
+      function resizeImageToDataURL(file, maxWidth = 900, quality = 0.78) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const scale = Math.min(1, maxWidth / Math.max(1, img.width));
+              const w = Math.max(1, Math.round(img.width * scale));
+              const h = Math.max(1, Math.round(img.height * scale));
+              const c = document.createElement("canvas");
+              c.width = w;
+              c.height = h;
+              c.getContext("2d").drawImage(img, 0, 0, w, h);
+              resolve(c.toDataURL("image/jpeg", quality));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      let mediaDraft = [];
+      function loadMediaDraft() {
+        mediaDraft = [];
+        ["office", "hanoi"].forEach((sId) => {
+          const list = CFG.stages?.[sId]?.milestones || [];
+          list.forEach((m, idx) => {
+            mediaDraft.push({
+              stageId: sId,
+              stageName: sId === "office" ? "Ải 1 • Công ty" : "Ải 2 • Phố Hà Nội",
+              idx,
+              icon: m.icon || "🎁",
+              location: m.location || "",
+              title: m.title || "",
+              photo: m.photo || "",
+              video: m.video || "",
+              isCinema: m.type === "cinema"
+            });
+          });
+        });
+        renderMedia();
+      }
+
+      function renderMedia() {
+        const container = $("mediaContainer");
+        container.innerHTML = "";
+        ["office", "hanoi"].forEach((sId) => {
+          const items = mediaDraft.filter((i) => i.stageId === sId);
+          if (!items.length) return;
+          const h = document.createElement("div");
+          h.className = "stage-heading";
+          h.textContent = items[0].stageName;
+          container.appendChild(h);
+
+          const grid = document.createElement("div");
+          grid.className = "media-grid";
+          items.forEach((item) => {
+            const card = document.createElement("div");
+            card.className = "media-card";
+
+            const top = document.createElement("div");
+            top.className = "media-top";
+            const thumb = document.createElement("div");
+            thumb.className = "thumb";
+            if (item.photo) {
+              const img = document.createElement("img");
+              img.src = item.photo;
+              thumb.appendChild(img);
+            } else {
+              thumb.textContent = item.icon;
+            }
+            const meta = document.createElement("div");
+            meta.className = "media-meta";
+            meta.innerHTML = `<strong>${item.location || item.title}</strong><span>${item.title}</span>`;
+            top.appendChild(thumb);
+            top.appendChild(meta);
+            card.appendChild(top);
+
+            const photoIn = document.createElement("input");
+            photoIn.type = "text";
+            photoIn.value = item.photo.startsWith("data:") ? "" : item.photo;
+            photoIn.placeholder = item.photo.startsWith("data:")
+              ? "Đã chọn ảnh từ máy (nhấn Xóa để đổi)"
+              : "Link ảnh hoặc photos/ten-anh.jpg";
+            photoIn.addEventListener("input", () => {
+              item.photo = photoIn.value.trim();
+              thumb.innerHTML = "";
+              if (item.photo) {
+                const img = document.createElement("img");
+                img.src = item.photo;
+                thumb.appendChild(img);
+              } else {
+                thumb.textContent = item.icon;
+              }
+            });
+            card.appendChild(photoIn);
+
+            if (item.isCinema) {
+              const vidIn = document.createElement("input");
+              vidIn.type = "text";
+              vidIn.value = item.video || "";
+              vidIn.placeholder = "Link YouTube hoặc photos/video.mp4 (Beta Cinemas)";
+              vidIn.addEventListener("input", () => {
+                item.video = vidIn.value.trim();
+              });
+              card.appendChild(vidIn);
+            }
+
+            const actions = document.createElement("div");
+            actions.className = "media-actions";
+            const fLabel = document.createElement("label");
+            fLabel.className = "file-label";
+            fLabel.textContent = "📁 Chọn ảnh từ máy";
+            const fIn = document.createElement("input");
+            fIn.type = "file";
+            fIn.accept = "image/*";
+            fIn.addEventListener("change", async (e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              try {
+                item.photo = await resizeImageToDataURL(file);
+                renderMedia();
+              } catch {
+                showToast("Không đọc được file ảnh này!");
+              }
+            });
+            fLabel.appendChild(fIn);
+            actions.appendChild(fLabel);
+
+            if (item.photo) {
+              const clr = document.createElement("button");
+              clr.type = "button";
+              clr.className = "clear-btn";
+              clr.textContent = "Xóa ảnh";
+              clr.addEventListener("click", () => {
+                item.photo = "";
+                renderMedia();
+              });
+              actions.appendChild(clr);
+            }
+            card.appendChild(actions);
+            grid.appendChild(card);
+          });
+          container.appendChild(grid);
+        });
+      }
+
+      // Save / Export / Reset
+      function applyDraftToConfig(targetCfg) {
+        const draft = getLetterDraft();
+        targetCfg.finalLetter = { ...(targetCfg.finalLetter || {}), ...draft };
+        mediaDraft.forEach((item) => {
+          const m = targetCfg.stages?.[item.stageId]?.milestones?.[item.idx];
+          if (!m) return;
+          m.photo = item.photo || "";
+          if (item.isCinema) m.video = item.video || "";
+        });
+      }
+
+      $("saveBtn").addEventListener("click", () => {
+        applyDraftToConfig(CFG);
+        const media = {};
+        ["office", "hanoi"].forEach((sId) => {
+          const list = CFG.stages?.[sId]?.milestones || [];
+          media[sId] = list.map((m) => ({ photo: m.photo || "", video: m.video || "" }));
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ finalLetter: CFG.finalLetter, media }));
+          showToast("Đã lưu! Mở game (index.html) hoặc nhấn F5 để xem ngay ✨");
+        } catch {
+          showToast("Ảnh hơi nặng cho trình duyệt, hãy thử ảnh nhỏ hơn hoặc Xuất config.js!");
+        }
+      });
+
+      $("exportBtn").addEventListener("click", () => {
+        const out = JSON.parse(JSON.stringify(CFG));
+        applyDraftToConfig(out);
+        const js = `window.GAME_CONFIG = ${JSON.stringify(out, null, 2)};\n`;
+        const blob = new Blob([js], { type: "application/javascript;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "config.js";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Đã tải config.js! Chép đè vào thư mục game rồi push lên GitHub nhé.");
+      });
+
+      $("resetBtn").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        CFG.finalLetter = JSON.parse(JSON.stringify(DEFAULT_SNAPSHOT.finalLetter || {}));
+        ["office", "hanoi"].forEach((sId) => {
+          const orig = DEFAULT_SNAPSHOT.stages?.[sId]?.milestones || [];
+          const cur = CFG.stages?.[sId]?.milestones || [];
+          orig.forEach((o, i) => {
+            if (!cur[i]) return;
+            cur[i].photo = o.photo || "";
+            if (typeof o.video === "string") cur[i].video = o.video;
+          });
+        });
+        loadLetterInputs();
+        loadMediaDraft();
+        showToast("Đã khôi phục mặc định!");
+      });
+
+      loadLetterInputs();
+      loadMediaDraft();
+    })();
+  </script>
+</body>
+</html>

@@ -29,6 +29,8 @@
   const progressDots = document.getElementById("progressDots");
   const heartCountText = document.getElementById("heartCountText");
   const soundToggleBtn = document.getElementById("soundToggleBtn");
+  const editorToggleBtn = document.getElementById("editorToggleBtn");
+  const titleEditBtn = document.getElementById("titleEditBtn");
   const mapToggleBtn = document.getElementById("mapToggleBtn");
 
   const toastEl = document.getElementById("toast");
@@ -46,6 +48,22 @@
   const mapModal = document.getElementById("mapModal");
   const stageSwitcher = document.getElementById("stageSwitcher");
   const mapList = document.getElementById("mapList");
+
+  const editorModal = document.getElementById("editorModal");
+  const tabLetterBtn = document.getElementById("tabLetterBtn");
+  const tabMediaBtn = document.getElementById("tabMediaBtn");
+  const editorTabLetter = document.getElementById("editorTabLetter");
+  const editorTabMedia = document.getElementById("editorTabMedia");
+  const edLetterBadge = document.getElementById("edLetterBadge");
+  const edLetterTitle = document.getElementById("edLetterTitle");
+  const edLetterGreeting = document.getElementById("edLetterGreeting");
+  const edLetterParagraphs = document.getElementById("edLetterParagraphs");
+  const edLetterClosing = document.getElementById("edLetterClosing");
+  const edLetterSignature = document.getElementById("edLetterSignature");
+  const editorMediaList = document.getElementById("editorMediaList");
+  const editorResetBtn = document.getElementById("editorResetBtn");
+  const editorExportBtn = document.getElementById("editorExportBtn");
+  const editorSaveBtn = document.getElementById("editorSaveBtn");
 
   const memoryModal = document.getElementById("memoryModal");
   const memoryPhoto = document.getElementById("memoryPhoto");
@@ -490,13 +508,328 @@
       </svg>`;
   }
 
+  // ==================== CUSTOM EDITOR STORAGE ====================
+  const STORAGE_KEY = "love_journey_custom_v1";
+  const DEFAULT_CFG_SNAPSHOT = JSON.parse(JSON.stringify(CFG));
+  let editorDraftMedia = [];
+
+  function loadSavedCustomizations() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (saved.finalLetter && typeof saved.finalLetter === "object") {
+        Object.assign(CFG.finalLetter, saved.finalLetter);
+      }
+      if (saved.media && typeof saved.media === "object") {
+        ["office", "hanoi"].forEach((sId) => {
+          const list = STAGES_CFG[sId]?.milestones;
+          const savedList = saved.media[sId];
+          if (Array.isArray(list) && Array.isArray(savedList)) {
+            savedList.forEach((entry, idx) => {
+              if (!list[idx] || !entry) return;
+              if (typeof entry.photo === "string") list[idx].photo = entry.photo;
+              if (typeof entry.video === "string") list[idx].video = entry.video;
+            });
+          }
+        });
+      }
+    } catch (err) {
+      console.warn("Không đọc được dữ liệu tùy chỉnh:", err);
+    }
+  }
+
+  function persistCustomizations() {
+    const media = {};
+    ["office", "hanoi"].forEach((sId) => {
+      const list = STAGES_CFG[sId]?.milestones || [];
+      media[sId] = list.map((m) => ({
+        photo: m.photo || "",
+        video: m.video || ""
+      }));
+    });
+    const payload = {
+      finalLetter: CFG.finalLetter,
+      media
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      return true;
+    } catch (err) {
+      showToast("Ảnh hơi nặng nên trình duyệt không lưu hết được, thử ảnh nhỏ hơn hoặc Xuất config.js nhé!", 4200);
+      return false;
+    }
+  }
+
+  function resizeImageToDataURL(file, maxWidth = 900, quality = 0.78) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / Math.max(1, img.width));
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function switchEditorTab(tab) {
+    const isLetter = tab === "letter";
+    tabLetterBtn.classList.toggle("active", isLetter);
+    tabLetterBtn.setAttribute("aria-selected", String(isLetter));
+    tabMediaBtn.classList.toggle("active", !isLetter);
+    tabMediaBtn.setAttribute("aria-selected", String(!isLetter));
+    editorTabLetter.classList.toggle("hidden", !isLetter);
+    editorTabMedia.classList.toggle("hidden", isLetter);
+  }
+
+  function renderEditorMediaList() {
+    editorMediaList.innerHTML = "";
+    editorDraftMedia.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "media-item";
+
+      const thumb = document.createElement("div");
+      thumb.className = "media-thumb";
+      if (item.photo) {
+        const img = document.createElement("img");
+        img.src = item.photo;
+        img.alt = item.location || item.title;
+        thumb.appendChild(img);
+      } else {
+        thumb.textContent = item.icon || "🖼️";
+      }
+
+      const body = document.createElement("div");
+      body.className = "media-item-body";
+
+      const title = document.createElement("div");
+      title.className = "media-item-title";
+      title.textContent = `${item.stageLabel} • ${item.location || item.title}`;
+
+      const sub = document.createElement("div");
+      sub.className = "media-item-sub";
+      sub.textContent = item.title;
+
+      const inputs = document.createElement("div");
+      inputs.className = "media-item-inputs";
+
+      const photoInput = document.createElement("input");
+      photoInput.type = "text";
+      photoInput.placeholder = "Dán link ảnh hoặc photos/ten-anh.jpg";
+      photoInput.value = item.photo.startsWith("data:") ? "" : item.photo;
+      if (item.photo.startsWith("data:")) {
+        photoInput.placeholder = "Đã chọn ảnh từ máy (nhấn Xóa nếu muốn đổi)";
+      }
+      photoInput.addEventListener("input", () => {
+        editorDraftMedia[idx].photo = photoInput.value.trim();
+        thumb.innerHTML = "";
+        if (editorDraftMedia[idx].photo) {
+          const img = document.createElement("img");
+          img.src = editorDraftMedia[idx].photo;
+          thumb.appendChild(img);
+        } else {
+          thumb.textContent = item.icon || "🖼️";
+        }
+      });
+      inputs.appendChild(photoInput);
+
+      if (item.isCinema) {
+        const videoInput = document.createElement("input");
+        videoInput.type = "text";
+        videoInput.placeholder = "Link YouTube hoặc photos/video.mp4 (Beta Cinemas)";
+        videoInput.value = item.video || "";
+        videoInput.addEventListener("input", () => {
+          editorDraftMedia[idx].video = videoInput.value.trim();
+        });
+        inputs.appendChild(videoInput);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "media-item-actions";
+
+      const fileLabel = document.createElement("label");
+      fileLabel.className = "file-btn";
+      fileLabel.innerHTML = `📁 Chọn ảnh từ máy`;
+      const fileInput = document.createElement("input");
+      fileInput.type = "file";
+      fileInput.accept = "image/*";
+      fileInput.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const dataUrl = await resizeImageToDataURL(file);
+          editorDraftMedia[idx].photo = dataUrl;
+          renderEditorMediaList();
+        } catch {
+          showToast("Không đọc được file ảnh này, thử ảnh khác nhé!", 2800);
+        }
+      });
+      fileLabel.appendChild(fileInput);
+      actions.appendChild(fileLabel);
+
+      if (item.photo) {
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "mini-clear-btn";
+        clearBtn.textContent = "Xóa ảnh";
+        clearBtn.addEventListener("click", () => {
+          editorDraftMedia[idx].photo = "";
+          renderEditorMediaList();
+        });
+        actions.appendChild(clearBtn);
+      }
+
+      body.appendChild(title);
+      body.appendChild(sub);
+      body.appendChild(inputs);
+      body.appendChild(actions);
+
+      row.appendChild(thumb);
+      row.appendChild(body);
+      editorMediaList.appendChild(row);
+    });
+  }
+
+  function openEditorModal() {
+    const letter = CFG.finalLetter || {};
+    edLetterBadge.value = letter.badge || "";
+    edLetterTitle.value = letter.title || "";
+    edLetterGreeting.value = letter.greeting || "";
+    edLetterParagraphs.value = (letter.paragraphs || []).join("\n\n");
+    edLetterClosing.value = letter.closing || "";
+    edLetterSignature.value = letter.signature || "";
+
+    editorDraftMedia = [];
+    ["office", "hanoi"].forEach((sId) => {
+      const sCfg = STAGES_CFG[sId] || {};
+      const stageLabel = sId === "office" ? "Ải 1" : "Ải 2";
+      (sCfg.milestones || []).forEach((m, mIdx) => {
+        editorDraftMedia.push({
+          stageId: sId,
+          stageLabel,
+          milestoneIndex: mIdx,
+          icon: m.icon || "🎁",
+          location: m.location || "",
+          title: m.title || "",
+          photo: m.photo || "",
+          video: m.video || "",
+          isCinema: m.type === "cinema"
+        });
+      });
+    });
+
+    renderEditorMediaList();
+    switchEditorTab("letter");
+    editorModal.classList.remove("hidden");
+  }
+
+  function saveEditorChanges() {
+    if (!CFG.finalLetter) CFG.finalLetter = {};
+    CFG.finalLetter.badge = edLetterBadge.value.trim();
+    CFG.finalLetter.title = edLetterTitle.value.trim();
+    CFG.finalLetter.greeting = edLetterGreeting.value.trim();
+    CFG.finalLetter.paragraphs = edLetterParagraphs.value
+      .split(/\n\s*\n/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    CFG.finalLetter.closing = edLetterClosing.value.trim();
+    CFG.finalLetter.signature = edLetterSignature.value.trim();
+
+    editorDraftMedia.forEach((item) => {
+      const target = STAGES_CFG[item.stageId]?.milestones?.[item.milestoneIndex];
+      if (!target) return;
+      target.photo = item.photo || "";
+      if (item.isCinema) target.video = item.video || "";
+    });
+
+    // Keep live stage gifts synced
+    stageGifts.forEach((g) => {
+      const updated = STAGES_CFG[currentStage]?.milestones?.[g.index];
+      if (updated) g.data = updated;
+    });
+
+    applyConfigText();
+    const ok = persistCustomizations();
+    editorModal.classList.add("hidden");
+    if (ok) showToast("Đã lưu nội dung thư & hình ảnh thành công! ✨", 3000);
+  }
+
+  function exportConfigFile() {
+    // Make sure current draft values are applied before export
+    const exportCfg = JSON.parse(JSON.stringify(CFG));
+    exportCfg.finalLetter = {
+      ...(exportCfg.finalLetter || {}),
+      badge: edLetterBadge.value.trim(),
+      title: edLetterTitle.value.trim(),
+      greeting: edLetterGreeting.value.trim(),
+      paragraphs: edLetterParagraphs.value
+        .split(/\n\s*\n/)
+        .map((s) => s.trim())
+        .filter(Boolean),
+      closing: edLetterClosing.value.trim(),
+      signature: edLetterSignature.value.trim()
+    };
+    editorDraftMedia.forEach((item) => {
+      const target = exportCfg.stages?.[item.stageId]?.milestones?.[item.milestoneIndex];
+      if (!target) return;
+      target.photo = item.photo || "";
+      if (item.isCinema) target.video = item.video || "";
+    });
+
+    const js = `window.GAME_CONFIG = ${JSON.stringify(exportCfg, null, 2)};\n`;
+    const blob = new Blob([js], { type: "application/javascript;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "config.js";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast("Đã tải xuống config.js! Bạn chép đè vào thư mục game rồi push lên GitHub nhé.", 3800);
+  }
+
+  function resetEditorToDefault() {
+    localStorage.removeItem(STORAGE_KEY);
+    Object.assign(CFG.finalLetter, JSON.parse(JSON.stringify(DEFAULT_CFG_SNAPSHOT.finalLetter || {})));
+    ["office", "hanoi"].forEach((sId) => {
+      const origList = DEFAULT_CFG_SNAPSHOT.stages?.[sId]?.milestones || [];
+      const curList = STAGES_CFG[sId]?.milestones || [];
+      origList.forEach((orig, idx) => {
+        if (!curList[idx]) return;
+        curList[idx].photo = orig.photo || "";
+        if (typeof orig.video === "string") curList[idx].video = orig.video;
+      });
+    });
+    stageGifts.forEach((g) => {
+      const updated = STAGES_CFG[currentStage]?.milestones?.[g.index];
+      if (updated) g.data = updated;
+    });
+    applyConfigText();
+    openEditorModal();
+    showToast("Đã khôi phục nội dung & ảnh mặc định!", 2600);
+  }
+
   // ==================== MODALS ====================
   function isAnyModalOpen() {
     return (
       !memoryModal.classList.contains("hidden") ||
       !cinemaModal.classList.contains("hidden") ||
       !letterModal.classList.contains("hidden") ||
-      !mapModal.classList.contains("hidden")
+      !mapModal.classList.contains("hidden") ||
+      !editorModal.classList.contains("hidden")
     );
   }
 
@@ -2007,6 +2340,14 @@
     if (soundEnabled) sfxHeart();
   });
 
+  editorToggleBtn.addEventListener("click", openEditorModal);
+  titleEditBtn.addEventListener("click", openEditorModal);
+  tabLetterBtn.addEventListener("click", () => switchEditorTab("letter"));
+  tabMediaBtn.addEventListener("click", () => switchEditorTab("media"));
+  editorSaveBtn.addEventListener("click", saveEditorChanges);
+  editorExportBtn.addEventListener("click", exportConfigFile);
+  editorResetBtn.addEventListener("click", resetEditorToDefault);
+
   mapToggleBtn.addEventListener("click", () => {
     renderMapModal();
     mapModal.classList.remove("hidden");
@@ -2061,12 +2402,17 @@
   replayBtn.addEventListener("click", resetGame);
 
   window.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea") {
+      if (e.key === "Escape") editorModal.classList.add("hidden");
+      return;
+    }
     if (mode === "title" && (e.key === "Enter" || e.key === " ")) {
-      startBtn.click();
+      if (!isAnyModalOpen()) startBtn.click();
       return;
     }
     if (mode === "intro" && (e.key === "Enter" || e.key === " ")) {
-      introNextBtn.click();
+      if (!isAnyModalOpen()) introNextBtn.click();
       return;
     }
     if (mode !== "playing") return;
@@ -2082,6 +2428,7 @@
       if (!memoryModal.classList.contains("hidden")) closeMemory();
       if (!cinemaModal.classList.contains("hidden")) closeCinema();
       mapModal.classList.add("hidden");
+      editorModal.classList.add("hidden");
     }
   });
 
@@ -2138,6 +2485,7 @@
   });
 
   // ==================== BOOT ====================
+  loadSavedCustomizations();
   buildStageWorld("office");
   applyConfigText();
   resize();

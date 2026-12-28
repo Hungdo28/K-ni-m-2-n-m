@@ -40,6 +40,9 @@
         <button id="soundToggleBtn" class="icon-btn" type="button" aria-label="Bật hoặc tắt âm thanh" title="Âm thanh">
           🔊
         </button>
+        <button id="editorToggleBtn" class="icon-btn" type="button" aria-label="Chỉnh sửa thư và hình ảnh" title="Chỉnh sửa thư & ảnh">
+          ✏️
+        </button>
         <button id="mapToggleBtn" class="icon-btn" type="button" aria-label="Xem nhanh các chặng" title="Danh sách chặng">
           🗺️
         </button>
@@ -77,6 +80,9 @@
         <button id="startBtn" class="primary-btn" type="button">
           <span id="startBtnText">Bắt đầu hành trình</span>
           <span class="btn-heart">♥</span>
+        </button>
+        <button id="titleEditBtn" class="ghost-btn title-edit-btn" type="button">
+          ✏️ Chỉnh sửa thư & hình ảnh
         </button>
       </div>
     </section>
@@ -132,6 +138,62 @@
         <span>🎁</span>
         <span id="btnActionText">Mở quà</span>
       </button>
+    </div>
+
+    <!-- Modal chỉnh sửa nội dung thư & hình ảnh -->
+    <div id="editorModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle">
+      <div class="modal-backdrop" data-close="editorModal"></div>
+      <div class="editor-card">
+        <button class="close-btn" type="button" data-close="editorModal" aria-label="Đóng">✕</button>
+        <h2 id="editorModalTitle" class="modal-heading">Chỉnh sửa thư & hình ảnh</h2>
+        <p class="map-sub">Thay đổi sẽ được lưu ngay trên trình duyệt. Bạn cũng có thể xuất file <code>config.js</code> để đẩy lên GitHub.</p>
+
+        <div class="editor-tabs" role="tablist">
+          <button id="tabLetterBtn" class="editor-tab active" type="button" role="tab" aria-selected="true">💌 Nội dung thư</button>
+          <button id="tabMediaBtn" class="editor-tab" type="button" role="tab" aria-selected="false">🖼️ Hình ảnh & Video</button>
+        </div>
+
+        <div id="editorTabLetter" class="editor-panel">
+          <label class="editor-field">
+            <span>Nhãn trên phong bì</span>
+            <input id="edLetterBadge" type="text" placeholder="Thư cảm ơn gửi em" />
+          </label>
+          <label class="editor-field">
+            <span>Tiêu đề bức thư</span>
+            <input id="edLetterTitle" type="text" placeholder="Cảm ơn em vì đã đi cùng anh" />
+          </label>
+          <label class="editor-field">
+            <span>Lời mở đầu</span>
+            <input id="edLetterGreeting" type="text" placeholder="Gửi em yêu của anh," />
+          </label>
+          <label class="editor-field">
+            <span>Nội dung thư <small>(cách 1 dòng trống để xuống đoạn mới)</small></span>
+            <textarea id="edLetterParagraphs" rows="7" placeholder="Nhập nội dung thư của bạn..."></textarea>
+          </label>
+          <div class="editor-row">
+            <label class="editor-field">
+              <span>Lời kết</span>
+              <input id="edLetterClosing" type="text" placeholder="Thương và yêu em thật nhiều," />
+            </label>
+            <label class="editor-field">
+              <span>Chữ ký</span>
+              <input id="edLetterSignature" type="text" placeholder="Cảm ơn em đã đến bên anh ❤️" />
+            </label>
+          </div>
+        </div>
+
+        <div id="editorTabMedia" class="editor-panel hidden">
+          <div id="editorMediaList" class="editor-media-list"></div>
+        </div>
+
+        <div class="editor-footer">
+          <button id="editorResetBtn" class="ghost-btn" type="button">↺ Khôi phục mặc định</button>
+          <div class="editor-footer-right">
+            <button id="editorExportBtn" class="ghost-btn" type="button">📥 Xuất config.js</button>
+            <button id="editorSaveBtn" class="primary-btn small-btn" type="button">💾 Lưu thay đổi</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Modal danh sách nhanh các chặng -->
