@@ -37,7 +37,7 @@ window.GAME_CONFIG = {
   // 3. Âm thanh (tùy chọn)
   audio: {
     enabledByDefault: true,
-    backgroundMusic: "" // Có thể điền "music.mp3" nếu bỏ file nhạc cùng thư mục
+    backgroundMusic: "music.mp4" // File nhạc nền trong cùng thư mục (có thể dùng .mp3 hoặc .mp4)
   },
 
   // 4. Các ải chơi (Đi ải lần lượt)
@@ -152,45 +152,9 @@ window.GAME_CONFIG = {
           landmark: "cinema",
           // Bỏ file video vào thư mục photos/ rồi điền tên file, ví dụ: "photos/ky-niem.mp4"
           // Hoặc dán link YouTube cũng được!
-          video: "",
+          video: "photos/beta-video.mp4",
           photo: "photos/ky-niem-08.jpg",
           message: "Dừng xe ghé Beta Cinemas một chút nhé — suất chiếu này chỉ có hai đứa mình và thước phim kỷ niệm đẹp nhất thôi."
-        },
-        {
-          date: "Chặng Hà Nội 5",
-          title: "Rực rỡ đèn ở Lotte Hồ Tây",
-          location: "Lotte Mall West Lake",
-          tag: "Ải 2 • Điểm dừng 5",
-          color: "#60a5fa",
-          icon: "✨",
-          theme: "lotte",
-          landmark: "lotte",
-          photo: "photos/ky-niem-09.jpg",
-          message: "Ánh đèn lấp lánh, không gian rộng lớn, đi bên em nắm tay nhau qua từng góc nhỏ. Dù đi đâu chỉ cần có người thương bên cạnh là nơi nào cũng đẹp."
-        },
-        {
-          date: "Chặng Hà Nội 6",
-          title: "Hoàng hôn lộng gió Hồ Tây",
-          location: "Hồ Tây, Hà Nội",
-          tag: "Ải 2 • Điểm dừng 6",
-          color: "#fb923c",
-          icon: "🌅",
-          theme: "sunset",
-          landmark: "westlake",
-          photo: "photos/ky-niem-10.jpg",
-          message: "Một trong những cảm giác tuyệt nhất ở Hà Nội là chạy xe vòng quanh Hồ Tây lúc chiều tà, nhìn mặt nước ánh cam và gió mát rượi qua vai."
-        },
-        {
-          date: "Chặng Hà Nội 7",
-          title: "Đêm lung linh bên Hồ Hoàn Kiếm",
-          location: "Hoàn Kiếm, Hà Nội",
-          tag: "Ải 2 • Điểm dừng 7",
-          color: "#a78bfa",
-          icon: "🏮",
-          theme: "lake",
-          landmark: "hoankiem",
-          photo: "photos/ky-niem-11.jpg",
-          message: "Dừng xe bên Hồ Hoàn Kiếm lung linh ánh đèn, nhìn mặt nước phản chiếu Tháp Rùa. Phía trước là chặng cuối cùng — tụi mình cùng đọc thư và ngắm pháo hoa nhé!"
         }
       ]
     },
@@ -210,7 +174,7 @@ window.GAME_CONFIG = {
     greeting: "Gửi em yêu của anh,",
     paragraphs: [
       "Từ hai ngày sinh khác nhau của năm 2003 — 02/08 và 12/11 — chẳng ngờ duyên phận lại cho tụi mình gặp nhau ngay tại công ty, rồi từ những câu chuyện làm quen nhỏ bé mà yêu nhau lúc nào không hay.",
-      "Cảm ơn em đã cùng anh đi qua biết bao con phố ở Hà Nội: từ Cầu Giấy, Xuân Thủy, những buổi hẹn ở Aeon Xuân Thủy, Aeon Hà Đông, Lotte Hồ Tây, đến những chiều lộng gió Hồ Tây và đêm lung linh bên Hồ Hoàn Kiếm.",
+      "Cảm ơn em đã cùng anh đi qua biết bao con phố ở Hà Nội: từ Cầu Giấy, Xuân Thủy, những buổi hẹn ở Aeon Xuân Thủy, Aeon Hà Đông đến suất chiếu đặc biệt ở Beta Cinemas.",
       "Cảm ơn em vì đã luôn kiên nhẫn, dịu dàng và mang lại cho anh thật nhiều niềm vui. Chúc em luôn mạnh khỏe, xinh đẹp, bình an và mong rằng trên chiếc xe máy nhỏ của tụi mình sẽ còn đi thêm thật nhiều cung đường hạnh phúc nữa."
     ],
     closing: "Thương và yêu em thật nhiều,",

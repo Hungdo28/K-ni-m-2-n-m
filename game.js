@@ -511,7 +511,10 @@
             savedList.forEach((entry, idx) => {
               if (!list[idx] || !entry) return;
               ["date", "location", "title", "message", "photo", "video"].forEach((k) => {
-                if (typeof entry[k] === "string") list[idx][k] = entry[k];
+                if (typeof entry[k] === "string") {
+                  if ((k === "video" || k === "photo") && entry[k].trim() === "" && list[idx][k]) return;
+                  list[idx][k] = entry[k];
+                }
               });
             });
           }
@@ -1962,20 +1965,55 @@
         ctx.fill();
       }
 
-      // Location sign for Hanoi stage
+      // Location sign for Hanoi stage (auto-resize & wrap long labels)
+      let nearPillY = -158;
       if (currentStage === "hanoi") {
+        const signText = (g.data.location || g.data.title || "").trim();
+        ctx.font = "700 12px Quicksand, sans-serif";
+        ctx.textAlign = "center";
+
+        const maxLineW = 190;
+        const lines = [];
+        if (ctx.measureText(signText).width <= maxLineW) {
+          lines.push(signText);
+        } else {
+          const words = signText.split(/\s+/);
+          let cur = "";
+          for (const w of words) {
+            const next = cur ? cur + " " + w : w;
+            if (cur && ctx.measureText(next).width > maxLineW) {
+              lines.push(cur);
+              cur = w;
+            } else {
+              cur = next;
+            }
+          }
+          if (cur) lines.push(cur);
+        }
+
+        const widest = lines.reduce((m, ln) => Math.max(m, ctx.measureText(ln).width), 0);
+        const signW = Math.min(240, Math.max(128, widest + 24));
+        const lineH = 15;
+        const signH = Math.max(30, lines.length * lineH + 14);
+        const signTop = -98 - signH;
+        nearPillY = signTop - 30;
+
         ctx.fillStyle = "#374151";
         ctx.fillRect(-2, -110, 4, 110);
         ctx.fillStyle = g.opened ? "#fff" : "#fef3c7";
         ctx.strokeStyle = color;
         ctx.lineWidth = 2.5;
-        roundRect(ctx, -64, -128, 128, 30, 8);
+        roundRect(ctx, -signW / 2, signTop, signW, signH, 8);
         ctx.fill();
         ctx.stroke();
+
         ctx.fillStyle = "#3b232a";
-        ctx.font = "700 12px Quicksand, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(g.data.location || g.data.title, 0, -109);
+        ctx.textBaseline = "middle";
+        const startY = signTop + signH / 2 - ((lines.length - 1) * lineH) / 2;
+        lines.forEach((ln, li) => {
+          ctx.fillText(ln, 0, startY + li * lineH, signW - 16);
+        });
+        ctx.textBaseline = "alphabetic";
       }
 
       // Gift box
@@ -2007,13 +2045,13 @@
       if (isNear) {
         const isCinema = g.data.type === "cinema";
         ctx.fillStyle = "rgba(74, 46, 57, 0.9)";
-        roundRect(ctx, -56, -158, 112, 24, 12);
+        roundRect(ctx, -56, nearPillY, 112, 24, 12);
         ctx.fill();
         ctx.fillStyle = "#fff";
         ctx.font = "700 11.5px Quicksand, sans-serif";
         ctx.textAlign = "center";
         const label = isCinema ? "Vào rạp (E)" : (g.opened ? "Xem lại (E)" : "Mở (E)");
-        ctx.fillText(label, 0, -142);
+        ctx.fillText(label, 0, nearPillY + 16);
       }
 
       ctx.restore();

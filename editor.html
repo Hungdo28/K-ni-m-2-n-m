@@ -464,7 +464,10 @@
               sList.forEach((entry, idx) => {
                 if (!list[idx] || !entry) return;
                 ["date", "location", "title", "message", "photo", "video"].forEach((k) => {
-                  if (typeof entry[k] === "string") list[idx][k] = entry[k];
+                  if (typeof entry[k] === "string") {
+                    if ((k === "video" || k === "photo") && entry[k].trim() === "" && list[idx][k]) return;
+                    list[idx][k] = entry[k];
+                  }
                 });
               });
             });
