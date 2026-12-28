@@ -57,7 +57,7 @@ window.GAME_CONFIG = {
           color: "#ff8fab",
           icon: "🏢",
           theme: "office",
-          photo: "",
+          photo: "photos/ky-niem-01.jpg",
           message: "Giữa bao nhiêu đồng nghiệp ở công ty, lần đầu nhìn thấy em khiến một ngày đi làm bình thường bỗng trở nên đặc biệt hẳn. Không ngờ cuộc gặp gỡ nơi văn phòng lại mở ra câu chuyện của tụi mình."
         },
         {
@@ -68,7 +68,7 @@ window.GAME_CONFIG = {
           color: "#ffb347",
           icon: "☕",
           theme: "meet",
-          photo: "",
+          photo: "photos/ky-niem-02.jpg",
           message: "Từ những câu hỏi công việc nhỏ xíu, những ly cà phê/trà sữa giờ nghỉ trưa, hai đứa nói chuyện hợp nhau đến lạ. Mỗi ngày đến công ty đều có thêm một lý do để mỉm cười."
         },
         {
@@ -79,7 +79,7 @@ window.GAME_CONFIG = {
           color: "#f472b6",
           icon: "💘",
           theme: "love",
-          photo: "",
+          photo: "photos/ky-niem-03.jpg",
           message: "Lần đầu tim đập nhanh đến thế khi hỏi em câu ấy, và cũng là lần đầu cảm thấy hạnh phúc giản dị mà trọn vẹn đến vậy. Từ đây, tụi mình chính thức đồng hành cùng nhau!"
         }
       ]
@@ -101,7 +101,7 @@ window.GAME_CONFIG = {
           icon: "🛵",
           theme: "street",
           landmark: "street",
-          photo: "",
+          photo: "photos/ky-niem-04.jpg",
           message: "Những buổi tan làm hay cuối tuần, chỉ cần lên xe máy chạy dọc Cầu Giấy, gió thổi nhẹ và nghe em kể đủ chuyện trên đời là thấy bình yên lắm rồi."
         },
         {
@@ -113,7 +113,7 @@ window.GAME_CONFIG = {
           icon: "🌳",
           theme: "street",
           landmark: "street",
-          photo: "",
+          photo: "photos/ky-niem-05.jpg",
           message: "Con đường Xuân Thủy đông đúc giờ tan tầm, nhưng có em ngồi sau nói chuyện ríu rít thì kẹt xe một chút cũng hóa thành thời gian ở cạnh nhau."
         },
         {
@@ -125,7 +125,7 @@ window.GAME_CONFIG = {
           icon: "🛍️",
           theme: "mall",
           landmark: "aeon",
-          photo: "",
+          photo: "photos/ky-niem-06.jpg",
           message: "Đi dạo, ăn uống, chọn đồ linh tinh và cười suốt buổi. Những buổi đi trung tâm thương mại đơn giản vậy thôi mà luôn để lại thật nhiều ảnh và tiếng cười."
         },
         {
@@ -137,7 +137,7 @@ window.GAME_CONFIG = {
           icon: "🎡",
           theme: "mall",
           landmark: "aeon",
-          photo: "",
+          photo: "photos/ky-niem-07.jpg",
           message: "Chạy xe xa hơn một chút xuống Hà Đông, cùng nhau ăn món ngon, lượn khắp các tầng rồi chụp lại những tấm hình kỷ niệm của hai đứa."
         },
         {
@@ -153,7 +153,7 @@ window.GAME_CONFIG = {
           // Bỏ file video vào thư mục photos/ rồi điền tên file, ví dụ: "photos/ky-niem.mp4"
           // Hoặc dán link YouTube cũng được!
           video: "",
-          photo: "",
+          photo: "photos/ky-niem-08.jpg",
           message: "Dừng xe ghé Beta Cinemas một chút nhé — suất chiếu này chỉ có hai đứa mình và thước phim kỷ niệm đẹp nhất thôi."
         },
         {
@@ -165,7 +165,7 @@ window.GAME_CONFIG = {
           icon: "✨",
           theme: "lotte",
           landmark: "lotte",
-          photo: "",
+          photo: "photos/ky-niem-09.jpg",
           message: "Ánh đèn lấp lánh, không gian rộng lớn, đi bên em nắm tay nhau qua từng góc nhỏ. Dù đi đâu chỉ cần có người thương bên cạnh là nơi nào cũng đẹp."
         },
         {
@@ -177,7 +177,7 @@ window.GAME_CONFIG = {
           icon: "🌅",
           theme: "sunset",
           landmark: "westlake",
-          photo: "",
+          photo: "photos/ky-niem-10.jpg",
           message: "Một trong những cảm giác tuyệt nhất ở Hà Nội là chạy xe vòng quanh Hồ Tây lúc chiều tà, nhìn mặt nước ánh cam và gió mát rượi qua vai."
         },
         {
@@ -189,7 +189,7 @@ window.GAME_CONFIG = {
           icon: "🏮",
           theme: "lake",
           landmark: "hoankiem",
-          photo: "",
+          photo: "photos/ky-niem-11.jpg",
           message: "Dừng xe bên Hồ Hoàn Kiếm lung linh ánh đèn, nhìn mặt nước phản chiếu Tháp Rùa. Phía trước là chặng cuối cùng — tụi mình cùng đọc thư và ngắm pháo hoa nhé!"
         }
       ]
